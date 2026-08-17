@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmic Trading Cards</title>
+  <style>
+    :root { --ink:#f8fbff; --muted:#a9b8d7; --panel:#111a3b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:Inter,system-ui,sans-serif; background:#070b22; background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#8c9cff 1px,transparent 1px); background-size:73px 73px,113px 113px; background-position:20px 12px,50px 45px; }
+    .intro { max-width:1200px; margin:auto; padding:48px 24px 10px; text-align:center; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,4.5rem); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 0 24px #8d77ff; }
+    .intro p { color:var(--muted); margin:10px auto 28px; }
+    .grid { max-width:1200px; margin:auto; padding:20px 24px 56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:24px; }
+    .card { position:relative; overflow:hidden; min-height:455px; padding:10px; border:2px solid #7484da; border-radius:20px; background:linear-gradient(150deg,#27316f,#121943 52%,#080c25); box-shadow:0 18px 40px #0008, inset 0 0 25px #7385ff22; transition:transform .35s ease,box-shadow .35s ease; animation:card-enter .7s both; }
+    .card:hover { transform:translateY(-10px) rotate(.5deg); box-shadow:0 28px 48px #000b,0 0 28px #7585ff66,inset 0 0 25px #7385ff44; }
+    .card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.32s}.card:nth-child(6){animation-delay:.4s}.card:nth-child(7){animation-delay:.48s}
+    .card::after { content:'✦  ·  ✧  ·  ✦'; position:absolute; right:-10px; bottom:66px; color:#9aaeff55; font-size:2rem; transform:rotate(-25deg); }
+    .banner { position:relative; padding:13px 42px 13px 10px; border:1px solid #b9c7ff88; border-radius:12px; text-align:center; font-weight:900; letter-spacing:.08em; text-transform:uppercase; background:linear-gradient(90deg,#5335b8,#ca40db,#3a66d7); }
+    .banner::after { content:''; position:absolute; right:13px; top:50%; width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff 0 8%,#85e9ff 10% 25%,#7058ff 65%,#302375); box-shadow:0 0 9px #8deaff; transform:translateY(-50%); }
+    .banner::before { content:''; position:absolute; right:8px; top:50%; width:27px; height:8px; border:2px solid #b8f3ff; border-radius:50%; transform:translateY(-50%) rotate(-22deg); opacity:.9; }
+    .image { position:relative; height:205px; margin:10px 0; display:grid; place-items:center; border-radius:13px; border:1px solid #a8baff66; background:radial-gradient(circle at 50% 45%,#8b75ff66,transparent 30%),linear-gradient(135deg,#0c1743,#1d1050); font-size:7rem; filter:saturate(1.15); animation:space-float 3.5s ease-in-out infinite; }
+    .character-icon { position:relative; width:112px; height:112px; display:block; border-radius:50%; border:4px solid #d9e5ff; box-shadow:0 0 24px #9caeff, inset 0 0 20px #fff5; }
+    .character-icon::before,.character-icon::after { content:''; position:absolute; background:#f4f7ff; }
+    .astro-dragon { background:radial-gradient(circle at 35% 30%,#ff9f72,#9d2e9f 48%,#312b91); }
+    .astro-dragon::before { width:30px;height:30px;left:10px;top:-20px;clip-path:polygon(0 100%,35% 0,100% 75%); }.astro-dragon::after { width:30px;height:30px;right:10px;top:-20px;clip-path:polygon(0 75%,65% 0,100% 100%); }
+    .space-dog { background:radial-gradient(circle at 35% 30%,#ffe2a6,#ae6a49 50%,#3b247d); }.space-dog::before { width:22px;height:35px;left:4px;top:-15px;transform:rotate(-25deg);border-radius:50%; }.space-dog::after { width:22px;height:35px;right:4px;top:-15px;transform:rotate(25deg);border-radius:50%; }
+    .superstar { background:radial-gradient(circle,#fff6a0,#e847a4 45%,#5d36d5); }.superstar::before { inset:22px; clip-path:polygon(50% 0,61% 35%,100% 35%,68% 57%,79% 100%,50% 73%,21% 100%,32% 57%,0 35%,39% 35%); }.superstar::after { width:14px;height:14px;left:29px;top:39px;border-radius:50%;box-shadow:40px 0 #f4f7ff; }
+    .fruit-monster { background:radial-gradient(circle at 35% 30%,#ffeb88,#ef4d7e 50%,#5c238d); }.fruit-monster::before { width:34px;height:34px;left:12px;top:-18px;clip-path:polygon(50% 0,100% 100%,0 100%); }.fruit-monster::after { width:18px;height:18px;left:47px;top:48px;border-radius:50%;box-shadow:-26px 0 #f4f7ff,26px 0 #f4f7ff; }
+    .betta-fish { background:linear-gradient(135deg,#54edff,#4562ed 55%,#b33fd0); }.betta-fish::before { width:78px;height:48px;left:13px;top:30px;border-radius:60% 35% 35% 60%; }.betta-fish::after { width:45px;height:60px;right:-10px;top:22px;clip-path:polygon(0 50%,100% 0,75% 100%); }
+    .space-cat { background:radial-gradient(circle at 35% 30%,#c4c9ff,#654fd0 52%,#251c72); }.space-cat::before { width:30px;height:30px;left:10px;top:-20px;clip-path:polygon(0 100%,20% 0,100% 65%); }.space-cat::after { width:30px;height:30px;right:10px;top:-20px;clip-path:polygon(0 65%,80% 0,100% 100%); }
+    .asteroid-dragon { background:radial-gradient(circle at 35% 30%,#ffbd66,#d75040 45%,#49206e); box-shadow:0 0 28px #ff794f, inset 0 0 20px #fff5; }.asteroid-dragon::before { width:35px;height:35px;left:8px;top:-21px;clip-path:polygon(0 100%,30% 0,100% 75%); }.asteroid-dragon::after { width:35px;height:35px;right:8px;top:-21px;clip-path:polygon(0 75%,70% 0,100% 100%); }
+    .image { font-size:0; }
+    .image::before { content:''; display:block; width:132px; height:132px; border:4px solid #d9e5ff; border-radius:50%; box-shadow:0 0 18px #9caeff,0 0 44px #735dff88,inset 0 0 28px #fff7; background-blend-mode:screen; }
+    .image::after { content:''; display:block; width:8px; height:8px; border-radius:50%; background:#fff; box-shadow:70px -35px #fff, -70px 38px #fff, 55px 48px #a8d8ff; opacity:.85; }
+    .card:nth-child(1) .image::before { background:radial-gradient(circle at 35% 30%,#ff9f72,#9d2e9f 48%,#312b91); clip-path:polygon(50% 0,62% 18%,100% 12%,82% 50%,100% 88%,62% 82%,50% 100%,38% 82%,0 88%,18% 50%,0 12%,38% 18%); }
+    .card:nth-child(2) .image::before { background:radial-gradient(circle at 35% 30%,#ffe2a6,#ae6a49 50%,#3b247d); }
+    .card:nth-child(3) .image::before { background:radial-gradient(circle,#fff6a0,#e847a4 45%,#5d36d5); clip-path:polygon(50% 0,61% 35%,100% 35%,68% 57%,79% 100%,50% 73%,21% 100%,32% 57%,0 35%,39% 35%); }
+    .card:nth-child(4) .image::before { background:radial-gradient(circle at 35% 30%,#ffeb88,#ef4d7e 50%,#5c238d); }
+    .card:nth-child(5) .image::before { background:linear-gradient(135deg,#54edff,#4562ed 55%,#b33fd0); clip-path:polygon(0 50%,18% 25%,70% 30%,100% 0,86% 50%,100% 100%,70% 70%,18% 75%); }
+    .card:nth-child(6) .image::before { background:radial-gradient(circle at 35% 30%,#c4c9ff,#654fd0 52%,#251c72); }
+    .card:nth-child(2) .image::before { clip-path:polygon(18% 26%,5% 3%,35% 12%,50% 7%,65% 12%,95% 3%,82% 28%,92% 55%,78% 82%,50% 94%,22% 82%,8% 55%); }
+    .card:nth-child(4) .image::before { clip-path:polygon(50% 0,68% 12%,90% 8%,84% 29%,100% 48%,82% 62%,85% 88%,61% 82%,50% 100%,39% 82%,15% 88%,18% 62%,0 48%,16% 29%,10% 8%,32% 12%); }
+    .card:nth-child(6) .image::before { clip-path:polygon(8% 28%,22% 3%,42% 18%,58% 18%,78% 3%,92% 28%,88% 65%,72% 88%,50% 96%,28% 88%,12% 65%); }
+    .card[data-character="0"] .image::before { background:radial-gradient(circle at 35% 30%,#ff9f72,#9d2e9f 48%,#312b91); clip-path:polygon(50% 0,62% 18%,100% 12%,82% 50%,100% 88%,62% 82%,50% 100%,38% 82%,0 88%,18% 50%,0 12%,38% 18%); }
+    .card[data-character="1"] .image::before { background:radial-gradient(circle at 35% 30%,#ffe2a6,#ae6a49 50%,#3b247d); clip-path:polygon(18% 26%,5% 3%,35% 12%,50% 7%,65% 12%,95% 3%,82% 28%,92% 55%,78% 82%,50% 94%,22% 82%,8% 55%); }
+    .card[data-character="2"] .image::before { background:radial-gradient(circle,#fff6a0,#e847a4 45%,#5d36d5); clip-path:polygon(50% 0,61% 35%,100% 35%,68% 57%,79% 100%,50% 73%,21% 100%,32% 57%,0 35%,39% 35%); }
+    .card[data-character="3"] .image::before { background:radial-gradient(circle at 35% 30%,#ffeb88,#ef4d7e 50%,#5c238d); clip-path:polygon(50% 0,68% 12%,90% 8%,84% 29%,100% 48%,82% 62%,85% 88%,61% 82%,50% 100%,39% 82%,15% 88%,18% 62%,0 48%,16% 29%,10% 8%,32% 12%); }
+    .card[data-character="4"] .image::before { background:linear-gradient(135deg,#54edff,#4562ed 55%,#b33fd0); clip-path:polygon(0 50%,18% 25%,70% 30%,100% 0,86% 50%,100% 100%,70% 70%,18% 75%); }
+    .card[data-character="5"] .image::before { background:radial-gradient(circle at 35% 30%,#c4c9ff,#654fd0 52%,#251c72); clip-path:polygon(8% 28%,22% 3%,42% 18%,58% 18%,78% 3%,92% 28%,88% 65%,72% 88%,50% 96%,28% 88%,12% 65%); }
+    .card[data-character="6"] .image::before { background:radial-gradient(circle at 35% 30%,#ffbd66,#d75040 45%,#49206e); box-shadow:0 0 28px #ff794f,inset 0 0 20px #fff5; clip-path:polygon(50% 0,62% 18%,100% 12%,82% 50%,100% 88%,62% 82%,50% 100%,38% 82%,0 88%,18% 50%,0 12%,38% 18%); }
+    .card[data-character="4"] .image::after { display:block; position:absolute; left:calc(50% - 53px); top:calc(50% + 8px); width:10px; height:10px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px #17245f; transform:none; opacity:1; }
+    .card:nth-child(7) .image::before { background:radial-gradient(circle at 35% 30%,#ffbd66,#d75040 45%,#49206e); box-shadow:0 0 28px #ff794f, inset 0 0 20px #fff5; clip-path:polygon(50% 0,62% 18%,100% 12%,82% 50%,100% 88%,62% 82%,50% 100%,38% 82%,0 88%,18% 50%,0 12%,38% 18%); }
+    .image::after { content:''; position:absolute; width:12px; height:12px; border-radius:50%; background:#101638; box-shadow:30px 0 #101638; transform:translateY(-4px); }
+    .card:nth-child(1) .image::after,.card:nth-child(7) .image::after { width:10px; height:18px; border-radius:60% 20%; transform:translateY(-2px) rotate(-18deg); box-shadow:34px 0 #101638; }
+    .card:nth-child(2) .image::after { width:13px; height:9px; border-radius:50%; box-shadow:30px 0 #101638,15px 25px 0 -3px #ff7890; }
+    .card:nth-child(3) .image::after { width:9px; height:9px; background:#fff; box-shadow:30px 0 #fff,15px 22px 0 5px #ff6bd4; }
+    .card:nth-child(4) .image::after { width:15px; height:15px; border-radius:50%; box-shadow:30px 0 #101638,15px 28px 0 -2px #ffbd55; }
+    .card:nth-child(5) .image::after { width:8px; height:8px; background:#fff; box-shadow:28px 0 #fff; transform:translateY(-1px); }
+    .card:nth-child(5) .image::after { display:none; }
+    .card:nth-child(6) .image::after { width:11px; height:11px; box-shadow:30px 0 #101638,15px 25px 0 -3px #f09cff; }
+    .subtitle { color:#c4cfff; text-align:center; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:12px; }
+    .stat { padding:8px 3px; text-align:center; border-radius:9px; background:#070d2a99; border:1px solid #8799f855; }
+    .stat b { display:block; font-size:1.2rem; color:#fff; }.stat span { color:var(--muted); font-size:.65rem; text-transform:uppercase; letter-spacing:.06em; }.stat span::before { content:''; display:inline-block; width:12px; height:12px; margin:0 4px -2px 0; }
+    .stat:nth-child(1) span::before { background:#61f0b0; clip-path:polygon(50% 100%,8% 65%,0 30%,10% 8%,30% 0,50% 18%,70% 0,90% 8%,100% 30%,92% 65%); }
+    .stat:nth-child(2) span::before { background:#ffca69; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 100%,50% 73%,21% 100%,32% 57%,2% 35%,39% 35%); }
+    .stat:nth-child(3) span::before { background:#80d8ff; clip-path:polygon(58% 0,14% 55%,45% 55%,35% 100%,86% 37%,55% 37%); }
+    .stat span::before { animation:stat-pulse 1.8s ease-in-out infinite; }
+    .rarity { animation:badge-glow 2.2s ease-in-out infinite; }
+    @keyframes card-enter { from { opacity:0; transform:translateY(24px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes space-float { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-9px) rotate(2deg); } }
+    @keyframes stat-pulse { 0%,100% { transform:scale(1); filter:drop-shadow(0 0 0 transparent); } 50% { transform:scale(1.25); filter:drop-shadow(0 0 5px currentColor); } }
+    @keyframes badge-glow { 0%,100% { filter:brightness(1); } 50% { filter:brightness(1.25); } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+    .rarity { position:absolute; z-index:20; right:15px; top:58px; display:flex; align-items:center; gap:6px; padding:5px 8px 5px 5px; border-radius:20px; font-size:.68rem; font-weight:800; text-transform:uppercase; box-shadow:0 3px 10px #0007; border:1px solid #ffffff99; }
+    .icon { display:grid; place-items:center; width:22px; height:22px; color:white; font-size:1.1rem; line-height:1; }.common{background:#199447}.rare{background:#2368d7}.epic{background:#d7354c}.legendary{background:linear-gradient(100deg,#e69d17,#f06d17)}.mythic{background:linear-gradient(100deg,#ae28c3,#6426b9)}
+    .epic .icon { color:transparent; background:#fff; clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%); }
+  </style>
+  <style>
+    .game-controls { display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; margin:0 24px 8px; }
+    .new-game { cursor:pointer; border:1px solid #b9c7ff; border-radius:999px; padding:10px 18px; color:#fff; font:inherit; font-weight:800; background:linear-gradient(100deg,#5b40d7,#c43ad3); box-shadow:0 5px 18px #0006; transition:transform .2s,filter .2s; }
+    .new-game:hover { transform:translateY(-2px); filter:brightness(1.2); }
+    .game-status { color:#cbd5ff; font-weight:700; }
+    .memory-grid { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+    .memory-card { min-height:455px; padding:0; perspective:1000px; cursor:pointer; background:transparent; border:0; box-shadow:none; overflow:visible; animation:none; }
+    .memory-card:hover { transform:translateY(-6px); box-shadow:none; }
+    .memory-inner { position:relative; width:100%; height:100%; min-height:455px; transform-style:preserve-3d; transition:transform .55s ease; }
+    .memory-card.flipped .memory-inner,.memory-card.matched .memory-inner { transform:rotateY(180deg); }
+    .memory-face { position:absolute; inset:0; backface-visibility:hidden; }
+    .memory-face.front { transform:rotateY(180deg); }
+    .memory-back { display:grid; place-items:center; min-height:455px; border:2px solid #8392ef; border-radius:20px; background:radial-gradient(circle at 50% 40%,#7258d9,#191a55 45%,#090c29); box-shadow:0 18px 40px #0008,inset 0 0 28px #9aaaff44; }
+    .memory-back::before { content:''; width:105px; height:105px; border:3px solid #dbe3ff; border-radius:50%; box-shadow:0 0 25px #9c8cff,inset 0 0 25px #fff4; background:conic-gradient(from 20deg,transparent 0 12%,#b7c6ff 13% 17%,transparent 18% 42%,#d98cff 43% 47%,transparent 48% 100%); }
+    .memory-card.matched .memory-inner { filter:drop-shadow(0 0 14px #6affc0); }
+    .win-state { display:none; max-width:600px; margin:10px auto 20px; padding:18px; border:2px solid #67f0b4; border-radius:16px; color:#dffff0; text-align:center; background:#155f4b99; box-shadow:0 0 25px #49e9af66; }
+    .win-state.show { display:block; animation:win-pop .5s ease both; }
+    @keyframes win-pop { from { opacity:0; transform:scale(.9); } to { opacity:1; transform:scale(1); } }
+  </style>
+</head>
+<body>
+  <header class="intro"><h1>Cosmic Champions</h1><p>A collectible crew from the far side of the universe</p></header>
+  <div class="game-controls"><button class="new-game" type="button">New Game</button><span class="game-status" aria-live="polite"></span></div>
+  <div class="win-state" aria-live="polite">🎉 You matched every pair! Cosmic champion!</div>
+  <main class="grid memory-grid">
+    <article class="card"><div class="banner">Astro Dragon</div><div class="rarity legendary"><i class="icon">★</i> Legendary</div><div class="image">🐉</div><div class="subtitle">Comet-born sky ruler</div><div class="stats"><div class="stat"><b>94</b><span>Stamina</span></div><div class="stat"><b>98</b><span>Strength</span></div><div class="stat"><b>83</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">Space Dog</div><div class="rarity rare"><i class="icon">▲</i> Rare</div><div class="image">🐶</div><div class="subtitle">Loyal lunar explorer</div><div class="stats"><div class="stat"><b>88</b><span>Stamina</span></div><div class="stat"><b>74</b><span>Strength</span></div><div class="stat"><b>96</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">The Superstar</div><div class="rarity mythic"><i class="icon">◆</i> Mythic</div><div class="image">🌟</div><div class="subtitle">The galaxy knows their name</div><div class="stats"><div class="stat"><b>90</b><span>Stamina</span></div><div class="stat"><b>86</b><span>Strength</span></div><div class="stat"><b>99</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">Space Fruit Monster</div><div class="rarity epic"><i class="icon">⬡</i> Epic</div><div class="image">🍓</div><div class="subtitle">Sweet, strange, unstoppable</div><div class="stats"><div class="stat"><b>97</b><span>Stamina</span></div><div class="stat"><b>89</b><span>Strength</span></div><div class="stat"><b>61</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">Space Betta Fish</div><div class="rarity rare"><i class="icon">▲</i> Rare</div><div class="image">🐠</div><div class="subtitle">Swims through stardust</div><div class="stats"><div class="stat"><b>76</b><span>Stamina</span></div><div class="stat"><b>68</b><span>Strength</span></div><div class="stat"><b>94</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">Space Cat</div><div class="rarity common"><i class="icon">■</i> Common</div><div class="image">🐱</div><div class="subtitle">Zero-gravity mischief maker</div><div class="stats"><div class="stat"><b>72</b><span>Stamina</span></div><div class="stat"><b>63</b><span>Strength</span></div><div class="stat"><b>91</b><span>Speed</span></div></div></article>
+    <article class="card"><div class="banner">Galactic Asteroid Dragon</div><div class="rarity mythic"><i class="icon">◆</i> Mythic</div><div class="image">☄️</div><div class="subtitle">Forged in planetary fire</div><div class="stats"><div class="stat"><b>100</b><span>Stamina</span></div><div class="stat"><b>100</b><span>Strength</span></div><div class="stat"><b>79</b><span>Speed</span></div></div></article>
+  </main>
+  <script>
+    (() => {
+      const board = document.querySelector('.memory-grid');
+      const status = document.querySelector('.game-status');
+      const winState = document.querySelector('.win-state');
+      const newGameButton = document.querySelector('.new-game');
+      const templates = [...board.querySelectorAll(':scope > .card')];
+      let firstCard = null;
+      let secondCard = null;
+      let lockBoard = false;
+      let matchedPairs = 0;
+      let moves = 0;
+
+      function shuffle(cards) {
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        return cards;
+      }
+
+      function updateStatus() {
+        status.textContent = `${matchedPairs} / 7 pairs matched · ${moves} moves`;
+      }
+
+      function resetTurn() {
+        firstCard = null;
+        secondCard = null;
+        lockBoard = false;
+      }
+
+      function flipBack() {
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          resetTurn();
+        }, 850);
+      }
+
+      function chooseCard(card) {
+        if (lockBoard || card === firstCard || card.classList.contains('matched')) return;
+        card.classList.add('flipped');
+        if (!firstCard) { firstCard = card; return; }
+        secondCard = card;
+        moves++;
+        lockBoard = true;
+        if (firstCard.dataset.match === secondCard.dataset.match) {
+          firstCard.classList.add('matched');
+          secondCard.classList.add('matched');
+          matchedPairs++;
+          resetTurn();
+          updateStatus();
+          if (matchedPairs === 7) winState.classList.add('show');
+        } else {
+          updateStatus();
+          flipBack();
+        }
+      }
+
+      function startGame() {
+        const deck = shuffle(templates.flatMap((card, index) => [card, card.cloneNode(true)].map(copy => ({ copy, match:index }))));
+        board.innerHTML = '';
+        deck.forEach(({ copy, match }) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'memory-card';
+          wrapper.dataset.match = match;
+          wrapper.innerHTML = `<div class="memory-inner"><div class="memory-face back"><div class="memory-back"></div></div><div class="memory-face front"></div></div>`;
+          copy.dataset.character = match;
+          wrapper.querySelector('.front').append(copy);
+          wrapper.addEventListener('click', () => chooseCard(wrapper));
+          board.append(wrapper);
+        });
+        matchedPairs = 0; moves = 0; resetTurn(); winState.classList.remove('show'); updateStatus();
+      }
+
+      newGameButton.addEventListener('click', startGame);
+      startGame();
+    })();
+  </script>
+</body>
+</html>
